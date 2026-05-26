@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Voyage en Chine 2026</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
@@ -202,7 +203,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Raleway',sans-seri
       <button id="dpc-close" onclick="cPanel()">✕</button>
     </div>
     <div id="dp-imgwrap">
-      <img id="dp-img" src="" alt="">
+      <img id="dp-img" src="" alt="" referrerpolicy="no-referrer">
       <div id="dp-loader"><div class="spinner"></div></div>
     </div>
     <div id="dp-body">
@@ -360,6 +361,7 @@ function makePinIcon(id,data){
   const photo=document.createElement('div');photo.className='pin-photo';
   const img=document.createElement('img');
   img.alt=data.title;
+  img.referrerPolicy="no-referrer";
   img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50% 50% 50% 8px;display:block;filter:none;';
   img.src=data.thumb;
   photo.appendChild(img);
@@ -427,6 +429,7 @@ function openCard(id){
   imgEl.src='';
   imgEl.onload=()=>{imgEl.classList.add('loaded');loader.classList.add('hide');};
   imgEl.onerror=()=>{loader.classList.add('hide');};
+  imgEl.referrerPolicy="no-referrer";
   imgEl.src=d.img;
   document.getElementById('dp').classList.add('open');
 }
